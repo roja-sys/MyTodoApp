@@ -1,0 +1,37 @@
+@model List<MyTodoApp.Models.Todo>
+
+@{
+    ViewData["Title"] = "Todo Page";
+    var username = ""; // Example username
+}
+
+<!-- Safe username rendering -->
+<h1 class="text-2xl font-semibold mb-4">Welcome @username</h1>
+
+<div class="container mx-auto p-6">
+    <h1 class="text-3xl font-bold mb-6">Todo List</h1>
+
+    <!-- Add Task button -->
+    <a asp-controller="Todo" asp-action="Create"
+       class="mb-4 inline-block bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+        Add Task
+    </a>
+
+    <!-- Todo Table -->
+    <table class="w-full border rounded shadow mt-4">
+        <thead class="bg-gray-100">
+            <tr>
+                <th class="text-left px-4 py-2">Task</th>
+                <th class="text-left px-4 py-2">Status</th>
+                <th class="text-left px-4 py-2">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var todo in Model)
+            {
+                <!-- Render each row safely -->
+                <partial name="_TodoRow" model="todo" />
+            }
+        </tbody>
+    </table>
+</div>
